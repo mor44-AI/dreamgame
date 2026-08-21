@@ -1,0 +1,43 @@
+{
+  "_comment": "Universe of instruments the analyst tracks. Ticker list is validated against holdings_base.json (portfolio_data/) on every fetch — holdings_base.json remains the single source of truth for what you actually own. Assets listed here without a position are tracked as watchlist-only.",
+
+  "base_currency": "BRL",
+  "lookback_days": 400,
+
+  "windows": {
+    "ma_short": 20,
+    "ma_long": 50,
+    "vol_window": 20,
+    "return_periods_days": [21, 63, 126, 252],
+    "trading_days_per_year": 252
+  },
+
+  "data_quality": {
+    "max_staleness_days": 5,
+    "min_history_days": 60
+  },
+
+  "fx_tickers": {
+    "USD": "USDBRL=X",
+    "SGD": "SGDBRL=X",
+    "EUR": "EURBRL=X"
+  },
+
+  "assets": [
+    { "ticker": "GLD",  "yahoo": "GLD",     "currency": "USD", "class": "ETF",       "holdings_key": "GLD" },
+    { "ticker": "QQQ",  "yahoo": "QQQ",     "currency": "USD", "class": "ETF",       "holdings_key": "QQQ" },
+    { "ticker": "IBIT", "yahoo": "IBIT",    "currency": "USD", "class": "Crypto",    "holdings_key": "IBIT" },
+    { "ticker": "BTC",  "yahoo": "BTC-USD", "currency": "USD", "class": "Crypto",    "holdings_key": "BTC" },
+    { "ticker": "TLT",  "yahoo": "TLT",     "currency": "USD", "class": "Renda_Fixa","holdings_key": "TLT" },
+    { "ticker": "CRWD", "yahoo": "CRWD",    "currency": "USD", "class": "Acao_US",   "holdings_key": "CRWD" },
+    { "ticker": "BABA", "yahoo": "BABA",    "currency": "USD", "class": "Acao_US",   "holdings_key": "BABA" },
+    { "ticker": "GRAB", "yahoo": "GRAB",    "currency": "USD", "class": "Acao_US",   "holdings_key": "GRAB" },
+    { "ticker": "NU",   "yahoo": "NU",      "currency": "USD", "class": "Acao_US",   "holdings_key": "NU" },
+    { "ticker": "MELI", "yahoo": "MELI",    "currency": "USD", "class": "Acao_US",   "holdings_key": "MELI" }
+  ],
+
+  "_not_covered": {
+    "_comment": "Instruments in holdings_base.json with no Yahoo daily series. They are priced monthly by the portfolio-monthly-update skill and are intentionally out of scope for daily indicators.",
+    "tickers": ["B5P211", "B5MB11", "Prefixado2027", "IPCA2035", "IPCA2039", "IPCA2045", "Selic2028", "IPCAJuros2035", "ICATU", "Amova", "Avenir"]
+  }
+}
