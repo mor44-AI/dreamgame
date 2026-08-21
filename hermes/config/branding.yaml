@@ -1,0 +1,82 @@
+# Hermes branding profiles.
+# Install to ~/.hermes/config/branding.yaml
+#
+# Skills read this file instead of hardcoding company names, colours, or template
+# paths. `active_profile` selects the default. Any skill invocation can override
+# it by naming a profile explicitly.
+#
+# Add a new profile by copying a block and changing the values. No skill file
+# needs to be edited when a new client or consortium is added.
+
+active_profile: hengtong
+
+profiles:
+
+  hengtong:
+    display_name: Hengtong
+    legal_name: Jiangsu Hengtong Marine Cable Systems
+    # Corporate PPTX master. Logos, colour bar, and the blue rectangle are baked
+    # into the slide master. Never redraw them in code.
+    pptx_template: ~/.hermes/assets/branding/hengtong/template.pptx
+    pptx_layouts:
+      title: 1        # photo background + blue overlay panel
+      content: 2      # white background, title + body area
+      closing: 11     # full-bleed photo, "Thank you!"
+    slide_size: [13.333, 7.5]   # inches, widescreen
+    fonts:
+      title: Calibri
+      body: Calibri
+      title_size_pt: 24
+      body_size_pt: 12
+      title_bold: true
+    colors:
+      primary: "0568C5"       # Hengtong blue. Titles and master rectangle.
+      body_text: "333333"
+      high: "E74C3C"          # high threat / negative
+      medium: "F39C12"        # medium threat / caution
+      low: "95A5A6"           # low threat / neutral
+      ours: "1ABC9C"          # our consortium / our position
+      positive: "27AE60"
+      assumption: "FFFF00"    # yellow highlight for unconfirmed values
+    docx_template: ~/.hermes/assets/branding/hengtong/letterhead.dotx
+    xlsx_header_fill: "0568C5"
+    confidentiality_line: "Confidential. Prepared for {client}."
+
+  generic:
+    display_name: "{company}"
+    legal_name: "{company}"
+    pptx_template: null       # no master available, build white slides from scratch
+    pptx_layouts:
+      title: 0
+      content: 1
+      closing: null
+    slide_size: [13.333, 7.5]
+    fonts:
+      title: Arial
+      body: Arial
+      title_size_pt: 24
+      body_size_pt: 12
+      title_bold: true
+    colors:
+      primary: "1F3864"
+      body_text: "333333"
+      high: "E74C3C"
+      medium: "F39C12"
+      low: "95A5A6"
+      ours: "1ABC9C"
+      positive: "27AE60"
+      assumption: "FFFF00"
+    docx_template: null
+    xlsx_header_fill: "1F3864"
+    confidentiality_line: "Confidential. Prepared for {client}."
+
+# Terminology pairs used across clarification logs, position sheets, and decks.
+# Pick one pair per document and hold it for the whole file.
+party_terms:
+  default:
+    us: Contractor
+    them: Employer
+  alternatives:
+    - {us: Tenderer, them: Company}
+    - {us: Bidder, them: Client}
+    - {us: Supplier, them: Purchaser}
