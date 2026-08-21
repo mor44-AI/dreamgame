@@ -30,7 +30,7 @@ Required:
 
 1. **Audience and purpose** - internal, client-facing, or board. This decides what can go on a slide at all.
 2. **Content** - the substance of each slide, or the upstream skill's record set.
-3. **Branding profile** - defaults to `active_profile` in `~/.hermes/config/branding.yaml`. Supplies the template path, layout indices, fonts, and colour tokens.
+3. **Branding profile** - defaults to `active_profile` in `~/.hermes/config/branding.yaml`. Supplies the template path, layout names, fonts, and colour tokens.
 
 Optional:
 
@@ -48,9 +48,19 @@ Optional:
 
 Do not target a number of slides. Build the number the content needs, then cut. A deck that says the same thing in six slides as in ten is the better deck. Where an upstream skill defines a running order, follow it; otherwise let the content set the length.
 
+## Deck classes
+
+Two classes, different rules. Ask which one you are building if it is not obvious from the request.
+
+**Working deck** - kick-off, project review, internal status, technical walkthrough. The audience needs to find things. Titles are descriptive and name the scope, phase, or register: `Subsea Equipment Scope - SURF`, `Key Challenges and Mitigation Plan`, `Deliverables Overview - C/T Appendix Register`. A title may carry the headline finding when that is the point of the slide: `Vessel Register - 35 identified, 4 likely candidates`. Dense tables and multi-panel layouts are expected.
+
+**External positioning deck** - competitive intelligence, threat assessment, client-facing pitch. The audience reads it once, in a room, while someone talks. Titles run tight, two to four words, no subtitle. Density is capped hard.
+
+Do not apply one class's rules to the other. A kick-off deck with two-word titles is unusable as a reference document; an intelligence deck with descriptive titles reads as a report someone pasted onto slides.
+
 ## Start from the template, never rebuild it
 
-The slide master already carries the logo, the colour bar, and the corner rectangle. Copy the template file to the working directory and delete its placeholder slides while keeping the master and layouts intact. Then add slides by layout index from the branding profile:
+The slide master already carries the logo, the colour bar, and the corner rectangle. Copy the template file to the working directory and delete its placeholder slides while keeping the master and layouts intact. Then add slides using the layout names from the branding profile:
 
 | Role | Purpose |
 |---|---|
@@ -58,16 +68,18 @@ The slide master already carries the logo, the colour bar, and the corner rectan
 | `content` | White background, title and body area |
 | `closing` | Full-bleed photo, closing line |
 
+**Resolve layouts by name, never by index.** Template files accumulate layouts over time, and a single layout added at the front shifts every index after it. The same corporate master has been seen with the title layout at index 1 in one file and index 0 in another, with content and closing shifted to match. Index-addressed code renders onto the wrong layout silently, with no error. Look the layout up by name and fail loudly if it is not found.
+
 Never add a logo, colour bar, or accent rectangle by code. Never insert an image to replicate a brand element. If the profile has no template (`pptx_template: null`), build plain white slides using the profile's fonts and colours, and tell the user no master was available.
 
 ## Presentation style guide
 
 These rules apply to every deck, whichever archetype is in use.
 
-1. **Titles are 2 to 4 words.** No subtitles, no explanatory phrases, no punctuation carrying meaning.
+1. **Titles follow the deck class.** Two to four words on an external positioning deck. Descriptive, naming the scope or the finding, on a working deck. Never a generic label that could sit on any slide in the deck.
 2. **Title typography comes from the profile**: title font, title size, bold, and the `primary` colour. Do not deviate per slide.
 3. **Never draw an accent line under a title.** A rule under a heading is the clearest tell of a machine-generated slide. Separate the title from the body with whitespace or a background fill.
-4. **Density**: three to four bullets per column, maximum. If more is needed, the slide is really two slides, or the content belongs in a document.
+4. **Density follows the deck class.** Three to four bullets per column on an external deck; if more is needed, it is two slides. A working deck carries the table it needs, but every row must be legible at projection size. Shrinking type to fit is a decision not to be read.
 5. **One idea per slide.** If the title needs "and", split it.
 6. **Numbers**: use `XXX`, `?`, or `TBC` for anything unconfirmed, and apply the `assumption` highlight. Never fabricate a specific figure to fill a gap.
 7. **Highlight assumptions in yellow.** Anything inferred rather than sourced carries the `assumption` colour so the reader can see the difference at a glance.
@@ -134,9 +146,10 @@ Template closing layout, closing line in the profile's primary colour.
 - [ ] Logos, colour bar, and corner rectangle come from the master, not from code
 - [ ] No image inserted to replicate a brand element
 - [ ] Title typography matches the profile on every content slide
-- [ ] Titles are 2 to 4 words
+- [ ] Layouts resolved by name, not by index
+- [ ] Deck class identified, and its title and density rules applied
 - [ ] No accent line under any title
-- [ ] Three to four bullets per column, maximum
+- [ ] Nothing shrunk below legible size to make it fit
 - [ ] Assumptions and unconfirmed values carry the yellow highlight
 - [ ] No source disclaimers, no "[est.]" tags
 - [ ] No fabricated figures; placeholders used instead

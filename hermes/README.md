@@ -1,6 +1,19 @@
-# Hermes Agent skills: tender workflow
+# Hermes Agent tender desk
 
-Five skills covering the tender lifecycle, adapted from the equivalent Claude skills.
+Five bots (profiles), each owning one durable responsibility, each loading one
+skill. See `profiles/README.md` for the roster, the split test, and routing.
+
+| Bot | Role | Skill |
+|---|---|---|
+| Iris | Tender Clarifications Officer | `hermes-clarifications` |
+| Themis | Contract Risk and Commercial Position Lead | `hermes-contract-risk` |
+| Calliope | Presentation and Deck Lead | `hermes-deck-builder` |
+| Argus | Competitive Intelligence Analyst | `hermes-competitive-intel` |
+| Momus | Deliverable QC and Release Gate | `hermes-deliverable-qc` |
+
+Bots are governed by `SOUL.md` (identity, judgment, truth, autonomy,
+accountability, boundaries) and routed by `profile.yaml`. Procedure lives in the
+skills, never in a SOUL.
 
 ## Layout
 

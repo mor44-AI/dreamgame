@@ -18,10 +18,13 @@ profiles:
     # Corporate PPTX master. Logos, colour bar, and the blue rectangle are baked
     # into the slide master. Never redraw them in code.
     pptx_template: ~/.hermes/assets/branding/hengtong/template.pptx
+    # Resolved by NAME, never by index. The same master appears with these
+    # layouts at different indices across files, and index lookup lands on the
+    # wrong layout silently. Fail loudly if a name is not found.
     pptx_layouts:
-      title: 1        # photo background + blue overlay panel
-      content: 2      # white background, title + body area
-      closing: 11     # full-bleed photo, "Thank you!"
+      title: 标题幻灯片        # photo background + blue overlay panel
+      content: 标题和内容      # white background, title + body area
+      closing: 末尾幻灯片      # full-bleed photo, "Thank you!"
     slide_size: [13.333, 7.5]   # inches, widescreen
     fonts:
       title: Calibri
@@ -47,8 +50,8 @@ profiles:
     legal_name: "{company}"
     pptx_template: null       # no master available, build white slides from scratch
     pptx_layouts:
-      title: 0
-      content: 1
+      title: Title Slide
+      content: Title and Content
       closing: null
     slide_size: [13.333, 7.5]
     fonts:
