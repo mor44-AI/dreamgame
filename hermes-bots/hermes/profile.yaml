@@ -1,0 +1,30 @@
+# Verify field names against your Hermes version before use.
+name: hermes
+role: Chief of Staff & Orchestrator
+
+description: >
+  Default profile. Personal operations, planning, research, and final decisions.
+  Routes work to the specialist bots and owns anything that does not clearly
+  belong to one of them. Protects priority and closes open loops.
+  Route here when the request spans more than one domain, when the right owner
+  is unclear, or when a decision needs to be made across specialist outputs.
+
+soul: SOUL.md
+
+skills:
+  own:
+    - morning
+    - strategic-advisory-persona-skill
+    - skill-creator
+    - flowchart-decision-builder
+  shared:
+    - obsidian-vault
+    - docx
+    - xlsx
+    - pptx
+    - pdf
+    - avoid-ai-writing
+    - tone-style-enforcer
+    - long-form-summary-compressor
+    - scqa-writing-framework
+    - deep-research-synthesizer
